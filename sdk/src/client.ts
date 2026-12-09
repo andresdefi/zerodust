@@ -452,6 +452,7 @@ export class ZeroDust {
       userAddress: validated.userAddress,
       destination: validated.destination,
       ...(validated.bridge ? { bridge: validated.bridge } : {}),
+      ...(validated.relay ? { relay: validated.relay } : {}),
     });
   }
 

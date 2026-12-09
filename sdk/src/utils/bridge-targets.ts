@@ -73,10 +73,11 @@ const GASZIP_SOURCE_DENYLIST: ReadonlySet<number> = new Set([
 // ============ Relay ============
 
 const RELAY_DEPOSITORY: Address = '0x4cd00e387622c35bddb9b4c962c136462338bc31';
-const RELAY_ERC20_ROUTER: Address = '0xb92fe925dc43a0ecde6c8b1a2709c170ec4fff4f';
+// The erc20Router of Relay's v3, and of v3.2, which Relay quotes since late 2026 (same multicall)
+const RELAY_ERC20_ROUTERS: readonly Address[] = ['0xb92fe925dc43a0ecde6c8b1a2709c170ec4fff4f', '0x0729e2a4716d9f7dd17858d5d504426d228697f7'];
 // Mantle and Linea run their own deployments
 const RELAY_DEPOSITORY_ALT: Address = '0x59916da825d2d2ec1bf878d71c88826f6633ecca';
-const RELAY_ERC20_ROUTER_ALT: Address = '0x9ef6d3c2f60d7b9008d74cab1fc0f899c957c819';
+const RELAY_ERC20_ROUTERS_ALT: readonly Address[] = ['0x9ef6d3c2f60d7b9008d74cab1fc0f899c957c819', '0x6328ea02d28131e58b28e55c6258258a30d90e05'];
 
 /** ZeroDust chains Relay serves as an origin with the standard deployment */
 const RELAY_STANDARD_CHAINS = [
@@ -274,11 +275,11 @@ function buildTargets(): Map<number, Map<string, BridgeName>> {
   }
   for (const chainId of RELAY_STANDARD_CHAINS) {
     add(chainId, RELAY_DEPOSITORY, 'relay');
-    add(chainId, RELAY_ERC20_ROUTER, 'relay');
+    for (const router of RELAY_ERC20_ROUTERS) add(chainId, router, 'relay');
   }
   for (const chainId of RELAY_ALT_CHAINS) {
     add(chainId, RELAY_DEPOSITORY_ALT, 'relay');
-    add(chainId, RELAY_ERC20_ROUTER_ALT, 'relay');
+    for (const router of RELAY_ERC20_ROUTERS_ALT) add(chainId, router, 'relay');
   }
   for (const chainId of ACROSS_CHAINS) {
     add(chainId, ACROSS_SPOKE_POOL_PERIPHERY, 'across');

@@ -316,11 +316,12 @@ describe('ZeroDustAgent refuses an untrusted API before signing', () => {
 
   it('accepts a Relay route it fetched from Relay itself, even with requireVerifiedRoute', async () => {
     installRoutes();
-    const agent = new ZeroDustAgent({ account, requireVerifiedRoute: true });
+    const agent = new ZeroDustAgent({ account, requireVerifiedRoute: true, relayApiKey: 'relay-key' });
     const result = await agent.sweep(SWEEP, { dryRun: true });
     expect(result.error).toBeUndefined();
-    const relayCall = mockFetch.mock.calls.find(([u]) => String(u) === 'https://api.relay.link/quote')!;
+    const relayCall = mockFetch.mock.calls.find(([u]) => String(u) === 'https://api.relay.link/quote/v3')!;
     expect(JSON.parse(String((relayCall[1] as RequestInit).body))).toMatchObject({ user: account.address, recipient: account.address, refundTo: account.address, originChainId: 8453, destinationChainId: 42161, tradeType: 'EXACT_INPUT' });
+    expect((relayCall[1] as RequestInit).headers).toMatchObject({ 'x-api-key': 'relay-key' });
     const bindCall = mockFetch.mock.calls.find(([u]) => String(u).endsWith('/relay-route'))!;
     expect(JSON.parse(String((bindCall[1] as RequestInit).body))).toMatchObject({ callData: relayDepositData(), routeToken: 'a'.repeat(64) });
   });
@@ -331,6 +332,33 @@ describe('ZeroDustAgent refuses an untrusted API before signing', () => {
     const result = await agent.sweep(SWEEP, { dryRun: true });
     expect(result.error).toBeUndefined();
     expect(result.success).toBe(true);
+  });
+});
+
+describe('Relay credentials', () => {
+  beforeEach(() => { mockFetch.mockClear(); });
+  const quoteParams = () => mockFetch.mock.calls.map(([u]) => String(u)).filter((u) => u.includes('api.zerodust.xyz') && new URL(u).pathname === '/quote').map((u) => new URL(u).searchParams);
+
+  it('without a Relay key or token, asks ZeroDust for routes without Relay (relay=off)', async () => {
+    installRoutes({ quote: makeQuote({ route: 'gaszip' }) });
+    expect((await new ZeroDustAgent({ account }).sweep(SWEEP, { dryRun: true })).error).toBeUndefined();
+    expect(quoteParams().map((q) => q.get('relay'))).toEqual(['off']);
+  });
+
+  it('with a key or a token, Relay stays in, and the token goes as a bearer', async () => {
+    installRoutes();
+    expect((await new ZeroDustAgent({ account, relayAccessToken: 'tok' }).sweep(SWEEP, { dryRun: true })).error).toBeUndefined();
+    expect(quoteParams().map((q) => q.get('relay'))).toEqual([null]);
+    const relayCall = mockFetch.mock.calls.find(([u]) => String(u) === 'https://api.relay.link/quote/v3')!;
+    expect((relayCall[1] as RequestInit).headers).toMatchObject({ authorization: 'Bearer tok' });
+    expect((relayCall[1] as RequestInit).headers).not.toHaveProperty('x-api-key');
+  });
+
+  it('a Relay route without a credential is refused, naming the missing key', async () => {
+    installRoutes({ relay: () => ({ message: 'Unauthorized: Check API Key or API session', errorCode: 'UNAUTHORIZED_QUOTE' }) });
+    const result = await new ZeroDustAgent({ account }).sweep(SWEEP, { dryRun: true });
+    expect(result.success).toBe(false);
+    expect(result.error).toMatch(/Relay API key or access token/);
   });
 });
 

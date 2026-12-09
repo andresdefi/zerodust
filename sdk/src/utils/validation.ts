@@ -237,15 +237,20 @@ export function validateQuoteRequest(params: {
   userAddress: string;
   destination: string;
   bridge?: unknown;
+  relay?: unknown;
 }): {
   fromChainId: number;
   toChainId: number;
   userAddress: Address;
   destination: Address;
   bridge?: 'native';
+  relay?: 'off';
 } {
   if (params.bridge !== undefined && params.bridge !== 'native') {
     throw new ZeroDustError('INVALID_REQUEST', `Unknown bridge option: ${String(params.bridge)} (only 'native')`);
+  }
+  if (params.relay !== undefined && params.relay !== 'off') {
+    throw new ZeroDustError('INVALID_REQUEST', `Unknown relay option: ${String(params.relay)} (only 'off')`);
   }
   return {
     fromChainId: validateChainId(params.fromChainId),
@@ -253,6 +258,7 @@ export function validateQuoteRequest(params: {
     userAddress: validateAddress(params.userAddress, 'userAddress'),
     destination: validateAddress(params.destination, 'destination'),
     ...(params.bridge === 'native' ? { bridge: 'native' as const } : {}),
+    ...(params.relay === 'off' ? { relay: 'off' as const } : {}),
   };
 }
 

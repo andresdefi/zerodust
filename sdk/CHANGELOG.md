@@ -5,6 +5,27 @@ All notable changes to the @zerodust/sdk package will be documented in this file
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-09
+
+### Changed
+
+- **Relay deposits come from `POST /quote/v3`.** Relay retires `POST /quote` on 2027-02-23 (rate
+  limits cut from 2027-01-09). `/quote/v3` answers with flat steps (the transaction in
+  `steps[0].data`, the request id at the top level); the retired shape is refused.
+- **Relay needs a credential.** `/quote/v3` refuses calls without a Relay API key or access token.
+  New `ZeroDustAgentConfig.relayApiKey` (sent as `x-api-key`) and `relayAccessToken` (sent as
+  `Authorization: Bearer`); `requestRelayDeposit` takes `apiKey` / `accessToken`. **Without
+  either, the agent asks for quotes with `relay=off`** and gets routes through the other bridges.
+  A Relay answer of `UNAUTHORIZED_QUOTE` is refused with a message naming the missing credential.
+
+### Added
+
+- `QuoteRequest.relay: 'off'` (`getQuote`): never route through Relay.
+- Relay's v3.2 `erc20Router` as a known Relay target: `0x0729e2a4716d9f7dd17858d5d504426d228697f7`
+  (standard deployment) and `0x6328ea02d28131e58b28e55c6258258a30d90e05` (Mantle, Linea), as
+  listed in Relay's `/chains`. Relay quotes it for routes that swap the gas token first (e.g.
+  POL -> ETH); 0.5.27 refused those routes.
+
 ## [0.5.27] - 2026-11-01
 
 ### Changed
