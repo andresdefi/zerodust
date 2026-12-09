@@ -140,6 +140,12 @@ export interface QuoteRequest {
    * the withdrawal on the parent chain, days later; ZeroDust does not claim for them.
    */
   bridge?: 'native';
+  /**
+   * 'off': never route through Relay. For a client that cannot ask Relay for the deposit itself:
+   * Relay's POST /quote/v3 needs a Relay API key or access token. ZeroDustAgent sends it when it
+   * has neither (relayApiKey, relayAccessToken).
+   */
+  relay?: 'off';
 }
 
 /**

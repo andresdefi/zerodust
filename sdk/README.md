@@ -657,6 +657,12 @@ with `UNSAFE_QUOTE` unless:
 Pass `requireVerifiedRoute: true` to the agent to accept only routes whose
 recipient was verified this way.
 
+Relay routes need a Relay credential: Relay's `POST /quote/v3` refuses calls
+without one. Pass your own Relay API key as `relayApiKey` (server side), or a
+Relay access token as `relayAccessToken` (browser). Without either, the agent
+asks ZeroDust for routes without Relay (`relay=off`); the other bridges still
+serve most chains.
+
 For detailed AI agent integration guide, see [AGENT_INTEGRATION.md](./AGENT_INTEGRATION.md).
 
 ## Supported Chains

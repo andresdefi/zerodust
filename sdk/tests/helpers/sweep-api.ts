@@ -54,7 +54,9 @@ export function relayDepositData(depositor: Address = account.address): Hex {
 /** Relay's POST /quote answer for this page's/agent's request (Base -> Arbitrum, native out) */
 export function relayAnswer(opts: { amount: string; recipient: Address; toChainId?: number; amountOut?: string; depositor?: Address }) {
   return {
-    steps: [{ kind: 'transaction', requestId: RELAY_REQUEST_ID, items: [{ data: { to: RELAY_DEPOSITORY, data: relayDepositData(opts.depositor), value: opts.amount, chainId: 8453 } }] }],
+    // Relay's /quote/v3 shape: flat steps, the request id at the top
+    requestId: RELAY_REQUEST_ID,
+    steps: [{ id: 'deposit', kind: 'transaction', status: 'incomplete', data: { to: RELAY_DEPOSITORY, data: relayDepositData(opts.depositor), value: opts.amount, chainId: 8453 } }],
     details: { recipient: opts.recipient, currencyOut: { amount: opts.amountOut ?? '529832916922592715', currency: { address: ZERO, chainId: opts.toChainId ?? 42161 } } },
   };
 }

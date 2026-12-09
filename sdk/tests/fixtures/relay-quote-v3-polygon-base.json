@@ -1,0 +1,300 @@
+{
+  "requestId": "0x1796851313752e7ab66be9afc89da53925e0890887691980a9f73cc6dd2d47c8",
+  "steps": [
+    {
+      "id": "deposit",
+      "action": "Confirm transaction in your wallet",
+      "description": "Depositing funds to the relayer to execute the swap for ETH",
+      "kind": "transaction",
+      "status": "incomplete",
+      "data": {
+        "from": "0x0554e05D6A127b23C145e2cC2255277dE4c63020",
+        "to": "0x0729e2a4716d9f7dd17858d5d504426d228697f7",
+        "data": "0xcd6e13f700000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005400000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000001c000000000000000000000000099ba7d569ea69671b399a7cc488b687515f7ec2300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022b1c8c1227a00000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000d63f0bde2543669a972d8c3a8dd27e5811cbcb75ebdac924fb53a100000000000000022b1c8c1227a000000000000000000000000000000024a47e079a972d8c3a8dd27e5811cbcb75ebdac924fb53a10729e2a4716d9f7dd17858d5d504426d228697f7eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee3c499c542cef5e3811e1192ce70d8cc03d5c33590d500b1d8e8ef31e21c99d1db9a6444d3adf127028bf6006d87de7f44445905aa4f5cb8c0d8cba02b6e57ed85c4c9dbfef2a68711e9d6f36c56e0fcb740447060405f90025cb99900301ff000000000000000000000000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000022473b7bb2f000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001e000000000000000000000000000000000000000000000000000000000000000010000000000000000000000003c499c542cef5e3811e1192ce70d8cc03d5c335900000000000000000000000000000000000000000000000000000000000000010000000000000000000000004cd00e387622c35bddb9b4c962c136462338bc310000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000645a1ee3ac0000000000000000000000000554e05d6a127b23c145e2cc2255277de4c630200000000000000000000000003c499c542cef5e3811e1192ce70d8cc03d5c335985acd9b907583a657f9a5a564a6eacedfd5089ded02f87d3a04aa9dde5d4ac5f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000218c74d2dd6cc37f9a0891967880980e52935ad98cfa9eb66ba7e2573131586971000000000000000000000000000000000000000000000000000000000000000085acd9b907583a657f9a5a564a6eacedfd5089ded02f87d3a04aa9dde5d4ac5f",
+        "value": "40000000000000000000",
+        "chainId": 137,
+        "gas": "479775",
+        "maxFeePerGas": "349243886926",
+        "maxPriorityFeePerGas": "78000000000"
+      },
+      "depositAddress": null,
+      "check": {
+        "endpoint": "/intents/status/v3?requestId=0x1796851313752e7ab66be9afc89da53925e0890887691980a9f73cc6dd2d47c8",
+        "method": "GET"
+      }
+    }
+  ],
+  "fees": {
+    "swap": {
+      "usd": "-0.009699",
+      "amount": "9699",
+      "amountFormatted": "0.009699"
+    },
+    "execution": {
+      "usd": "-0.020256",
+      "amount": "20256",
+      "amountFormatted": "0.020256"
+    },
+    "platform": {
+      "usd": "-0.003716",
+      "amount": "3716",
+      "amountFormatted": "0.003716"
+    },
+    "app": {
+      "usd": "0",
+      "amount": "0",
+      "amountFormatted": "0"
+    },
+    "sponsored": {
+      "usd": "0",
+      "amount": "0",
+      "amountFormatted": "0"
+    },
+    "currency": {
+      "chainId": 137,
+      "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6,
+      "metadata": {
+        "logoURI": "https://ethereum-optimism.github.io/data/USDC/logo.png",
+        "verified": true
+      }
+    }
+  },
+  "details": {
+    "operation": "swap",
+    "sender": "0x0554e05d6a127b23c145e2cc2255277de4c63020",
+    "recipient": "0x0554e05d6a127b23c145e2cc2255277de4c63020",
+    "currencyIn": {
+      "currency": {
+        "chainId": 137,
+        "address": "0x0000000000000000000000000000000000000000",
+        "symbol": "POL",
+        "name": "POL",
+        "decimals": 18,
+        "metadata": {
+          "logoURI": "https://assets.coingecko.com/coins/images/4713/thumb/matic-token-icon.png?1624446912",
+          "verified": true
+        }
+      },
+      "amount": "40000000000000000000",
+      "amountFormatted": "40.0",
+      "amountUsd": "2.477530",
+      "minimumAmount": "40000000000000000000"
+    },
+    "currencyOut": {
+      "currency": {
+        "chainId": 8453,
+        "address": "0x0000000000000000000000000000000000000000",
+        "symbol": "ETH",
+        "name": "Ether",
+        "decimals": 18,
+        "metadata": {
+          "logoURI": "https://assets.relay.link/icons/1/light.png",
+          "verified": true
+        }
+      },
+      "amount": "1620387552009906",
+      "amountFormatted": "0.001620387552009906",
+      "amountUsd": "2.443859",
+      "minimumAmount": "1570965731673604"
+    },
+    "refundCurrency": {
+      "currency": {
+        "chainId": 137,
+        "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "decimals": 6,
+        "metadata": {
+          "logoURI": "https://ethereum-optimism.github.io/data/USDC/logo.png",
+          "verified": true
+        }
+      },
+      "amount": "2476953",
+      "amountFormatted": "2.476953",
+      "amountUsd": "2.476943",
+      "minimumAmount": "2401405"
+    },
+    "totalImpact": {
+      "usd": "-0.033671",
+      "percent": "-1.36"
+    },
+    "swapImpact": {
+      "usd": "-0.008982",
+      "percent": "-0.36"
+    },
+    "rate": "0.00004050968880024765",
+    "slippageTolerance": {
+      "total": "305",
+      "origin": {
+        "usd": "0.075547",
+        "value": "75548",
+        "percent": "3.05"
+      },
+      "destination": {
+        "usd": "0.074293",
+        "value": "49421820336302",
+        "percent": "3.04"
+      }
+    },
+    "timeEstimate": 1,
+    "userBalance": "0",
+    "isFixedRate": false,
+    "route": {
+      "origin": {
+        "inputCurrency": {
+          "currency": {
+            "chainId": 137,
+            "address": "0x0000000000000000000000000000000000000000",
+            "symbol": "POL",
+            "name": "POL",
+            "decimals": 18,
+            "metadata": {
+              "logoURI": "https://assets.coingecko.com/coins/images/4713/thumb/matic-token-icon.png?1624446912",
+              "verified": true
+            }
+          },
+          "amount": "40000000000000000000",
+          "amountFormatted": "40.0",
+          "amountUsd": "2.477530",
+          "minimumAmount": "40000000000000000000"
+        },
+        "outputCurrency": {
+          "currency": {
+            "chainId": 137,
+            "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+            "symbol": "USDC",
+            "name": "USD Coin",
+            "decimals": 6,
+            "metadata": {
+              "logoURI": "https://ethereum-optimism.github.io/data/USDC/logo.png",
+              "verified": true
+            }
+          },
+          "amount": "2476953",
+          "amountFormatted": "2.476953",
+          "amountUsd": "2.476943",
+          "minimumAmount": "2401405"
+        },
+        "router": "nordstern"
+      },
+      "destination": {
+        "inputCurrency": {
+          "currency": {
+            "chainId": 8453,
+            "address": "0x0000000000000000000000000000000000000000",
+            "symbol": "ETH",
+            "name": "Ether",
+            "decimals": 18,
+            "metadata": {
+              "logoURI": "https://assets.relay.link/icons/1/light.png",
+              "verified": true
+            }
+          },
+          "amount": "1620387552009906",
+          "amountFormatted": "0.001620387552009906",
+          "amountUsd": "2.443859",
+          "minimumAmount": "1570965731673604"
+        },
+        "outputCurrency": {
+          "currency": {
+            "chainId": 8453,
+            "address": "0x0000000000000000000000000000000000000000",
+            "symbol": "ETH",
+            "name": "Ether",
+            "decimals": 18,
+            "metadata": {
+              "logoURI": "https://assets.relay.link/icons/1/light.png",
+              "verified": true
+            }
+          },
+          "amount": "1620387552009906",
+          "amountFormatted": "0.001620387552009906",
+          "amountUsd": "2.443859",
+          "minimumAmount": "1570965731673604"
+        },
+        "router": "relay"
+      }
+    }
+  },
+  "originGas": {
+    "currency": {
+      "chainId": 137,
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "POL",
+      "name": "POL",
+      "decimals": 18,
+      "metadata": {
+        "logoURI": "https://assets.coingecko.com/coins/images/4713/thumb/matic-token-icon.png?1624446912",
+        "verified": true
+      }
+    },
+    "amount": "167558485849921650",
+    "amountFormatted": "0.16755848584992165",
+    "amountUsd": "0.010378",
+    "minimumAmount": "167558485849921650"
+  },
+  "protocol": {
+    "v2": {
+      "orderId": "0x85acd9b907583a657f9a5a564a6eacedfd5089ded02f87d3a04aa9dde5d4ac5f",
+      "hubType": "onchain",
+      "orderData": {
+        "version": "v1",
+        "solverChainId": "base",
+        "solver": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+        "salt": "0x2bd4b5bc7b4b690b9e95a419d4bf34f433881038a2cfa04fc0b1b7f72c14bbef",
+        "inputs": [
+          {
+            "payment": {
+              "chainId": "polygon",
+              "currency": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+              "amount": "2476953",
+              "weight": "1"
+            },
+            "refunds": [
+              {
+                "chainId": "polygon",
+                "recipient": "0x0554e05D6A127b23C145e2cC2255277dE4c63020",
+                "currency": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+                "minimumAmount": "0",
+                "deadline": 1797456113,
+                "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+              },
+              {
+                "chainId": "base",
+                "recipient": "0x0554e05D6A127b23C145e2cC2255277dE4c63020",
+                "currency": "0x0000000000000000000000000000000000000000",
+                "minimumAmount": "0",
+                "deadline": 1797456113,
+                "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+              }
+            ]
+          }
+        ],
+        "output": {
+          "chainId": "base",
+          "payments": [
+            {
+              "recipient": "0x0554e05D6A127b23C145e2cC2255277dE4c63020",
+              "currency": "0x0000000000000000000000000000000000000000",
+              "minimumAmount": "1570965731673604",
+              "expectedAmount": "1620387552009906"
+            }
+          ],
+          "calls": [],
+          "deadline": 1797456113,
+          "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+        },
+        "fees": []
+      },
+      "paymentDetails": {
+        "chainId": "polygon",
+        "depository": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+        "currency": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+        "amount": "2476953"
+      }
+    }
+  }
+}

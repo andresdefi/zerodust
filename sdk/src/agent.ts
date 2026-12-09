@@ -103,6 +103,16 @@ export interface ZeroDustAgentConfig extends ZeroDustConfig {
    * deposit itself, so Relay pays the destination the agent set, not one the ZeroDust API chose.
    */
   relayApiUrl?: string;
+
+  /**
+   * Your Relay API key (server side), sent as x-api-key when the agent asks Relay for a deposit.
+   * Relay's POST /quote/v3 refuses calls without a key or an access token. With neither, the
+   * agent asks ZeroDust for routes without Relay (relay=off); other bridges still serve most chains.
+   */
+  relayApiKey?: string;
+
+  /** A Relay access token (browser), sent as Authorization: Bearer, instead of relayApiKey */
+  relayAccessToken?: string;
 }
 
 /**
@@ -258,6 +268,9 @@ export class ZeroDustAgent {
   /** Relay's API, for Relay deposits the agent fetches itself */
   private readonly relayApiUrl: string | undefined;
 
+  /** How the agent authenticates to Relay; none: no Relay routes (relay=off) */
+  private readonly relayAuth: { apiKey: string } | { accessToken: string } | undefined;
+
   /** Gas.zip chain IDs, fetched from Gas.zip to rebuild its route calldata */
   private readonly resolveGasZipChainShort = createGasZipChainShortResolver();
 
@@ -272,6 +285,7 @@ export class ZeroDustAgent {
     this.rpcUrls = config.rpcUrls ?? {};
     this.requireVerifiedRoute = config.requireVerifiedRoute ?? false;
     this.relayApiUrl = config.relayApiUrl;
+    this.relayAuth = config.relayApiKey ? { apiKey: config.relayApiKey } : config.relayAccessToken ? { accessToken: config.relayAccessToken } : undefined;
 
     // Create underlying client (filter out undefined values for exactOptionalPropertyTypes)
     const clientConfig: Record<string, unknown> = {};
@@ -382,6 +396,8 @@ export class ZeroDustAgent {
         userAddress: this.address,
         destination,
         ...(request.bridge ? { bridge: request.bridge } : {}),
+        // No way to ask Relay for the deposit: no Relay routes
+        ...(this.relayAuth ? {} : { relay: 'off' as const }),
       });
 
       // 1b. A Relay route (known by the contract it calls, not the API's label): Relay keeps the
@@ -406,6 +422,7 @@ export class ZeroDustAgent {
           amount: routed,
           minOut: BigInt(quote.estimatedReceive),
           ...(this.relayApiUrl ? { apiUrl: this.relayApiUrl } : {}),
+          ...this.relayAuth,
         });
         const bound = await this.client.bindRelayRoute(quote.quoteId, {
           callTarget: deposit.to,
