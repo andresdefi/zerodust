@@ -354,6 +354,18 @@ describe('Relay credentials', () => {
     expect((relayCall[1] as RequestInit).headers).not.toHaveProperty('x-api-key');
   });
 
+  it('with a Relay endpoint of its own (a proxy that adds the key), Relay stays in and is asked there, with no credential sent', async () => {
+    installRoutes();
+    mockFetch.mockImplementation(((impl) => (input: RequestInfo | URL, init?: RequestInit) =>
+      impl(String(input) === 'https://site.example/relay/quote/v3' ? 'https://api.relay.link/quote/v3' : input, init))(mockFetch.getMockImplementation()!));
+    expect((await new ZeroDustAgent({ account, relayApiUrl: 'https://site.example/relay/' }).sweep(SWEEP, { dryRun: true })).error).toBeUndefined();
+    expect(quoteParams().map((q) => q.get('relay'))).toEqual([null]);
+    const relayCall = mockFetch.mock.calls.find(([u]) => String(u) === 'https://site.example/relay/quote/v3')!;
+    expect(relayCall).toBeDefined();
+    expect((relayCall[1] as RequestInit).headers).not.toHaveProperty('x-api-key');
+    expect((relayCall[1] as RequestInit).headers).not.toHaveProperty('authorization');
+  });
+
   it('a Relay route without a credential is refused, naming the missing key', async () => {
     installRoutes({ relay: () => ({ message: 'Unauthorized: Check API Key or API session', errorCode: 'UNAUTHORIZED_QUOTE' }) });
     const result = await new ZeroDustAgent({ account }).sweep(SWEEP, { dryRun: true });
