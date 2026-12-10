@@ -101,13 +101,16 @@ export interface ZeroDustAgentConfig extends ZeroDustConfig {
   /**
    * Relay's API (default https://api.relay.link). For a Relay route the agent asks Relay for the
    * deposit itself, so Relay pays the destination the agent set, not one the ZeroDust API chose.
+   * Set it to your own endpoint that forwards POST /quote/v3 to Relay with your Relay credential
+   * (a proxy, e.g. for a browser): with it set, Relay routes stay on without relayApiKey.
    */
   relayApiUrl?: string;
 
   /**
    * Your Relay API key (server side), sent as x-api-key when the agent asks Relay for a deposit.
-   * Relay's POST /quote/v3 refuses calls without a key or an access token. With neither, the
-   * agent asks ZeroDust for routes without Relay (relay=off); other bridges still serve most chains.
+   * Relay's POST /quote/v3 refuses calls without a key or an access token. With neither (and no
+   * relayApiUrl of your own), the agent asks ZeroDust for routes without Relay (relay=off); other
+   * bridges still serve most chains.
    */
   relayApiKey?: string;
 
@@ -396,8 +399,9 @@ export class ZeroDustAgent {
         userAddress: this.address,
         destination,
         ...(request.bridge ? { bridge: request.bridge } : {}),
-        // No way to ask Relay for the deposit: no Relay routes
-        ...(this.relayAuth ? {} : { relay: 'off' as const }),
+        // No way to ask Relay for the deposit (no credential, no endpoint of the caller's own that
+        // adds one): no Relay routes
+        ...(this.relayAuth || this.relayApiUrl ? {} : { relay: 'off' as const }),
       });
 
       // 1b. A Relay route (known by the contract it calls, not the API's label): Relay keeps the
