@@ -194,7 +194,7 @@ forge script script/DeployPermissionRouter.s.sol --rpc-url $RPC_URL --broadcast
 - **Ronin**: Foundry's gas estimates misbehave; use viem with explicit gas.
 - **Chains without the CREATE2 factory** would need a CREATE deploy at another address; none of the
   live chains does.
-- **Chains without EIP-7702** (Avalanche, zkSync Era, Abstract, Lens, Blast, Boba, Metis, Monad's
+- **Chains without EIP-7702** (Avalanche, zkSync Era, Lens, Blast, Boba, Metis, Monad's
   reserve rule and others) are swept as direct chains: the API plans exact legacy transactions
   instead (`GET https://api.zerodust.xyz/direct/chains`).
 

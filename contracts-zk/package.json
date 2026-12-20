@@ -1,7 +1,7 @@
 {
   "name": "zerodust-contracts-zk",
   "private": true,
-  "description": "ZeroDust paymaster for ZK-stack chains (zkSync Era, Abstract, Lens, Sophon)",
+  "description": "ZeroDust paymaster for ZK-stack chains (zkSync Era, Lens)",
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test --network hardhat"
