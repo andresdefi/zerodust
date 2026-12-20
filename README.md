@@ -48,7 +48,7 @@ their rate limits. To sweep, use [zerodust.xyz](https://zerodust.xyz).
 | ZeroDustSweep (`contracts/src/ZeroDustSweepMainnet.sol`) | `0x3732398281d0606aCB7EC1D490dFB0591BE4c4f2` | the 55 sponsored chains below |
 | ZeroDustPermissionRouter v2 (`contracts/src/ZeroDustPermissionRouter.sol`) | `0x369A97dd256F7eb37fF7116C4EcBd50318eBb286` | 16 chains with MetaMask Advanced Permissions |
 | ZeroDustGuard (`contracts/src/ZeroDustGuard.yul`) | `0x2f95e6ED90a7dD67fc3Fae5c5628647E6A83e48e` | Blast, Boba |
-| ZeroDustPaymaster (`contracts-zk/`) | `0x986e4Bb55AEEE6a8c80c28Ca787b13E216fD25B8` | zkSync Era, Abstract, Lens |
+| ZeroDustPaymaster (`contracts-zk/`) | `0x986e4Bb55AEEE6a8c80c28Ca787b13E216fD25B8` | zkSync Era, Lens |
 
 All are immutable: no admin functions, no upgrades, no pause (the paymaster's owner can only change
 its approver and withdraw its float). The sweep contract's sponsor address is fixed in its bytecode.
@@ -89,9 +89,9 @@ its approver and withdraw its float). The sweep contract's sponsor address is fi
 | Somnia | 5031 | SOMI |  | |  |
 
 Regenerate or check this table with `node scripts/generate-chain-docs.mjs` (`--check` runs in CI); do
-not hand-edit it. The 19 direct chains are listed by `GET https://api.zerodust.xyz/direct/chains`:
+not hand-edit it. The 18 direct chains are listed by `GET https://api.zerodust.xyz/direct/chains`:
 Flare, Cronos, Rootstock, Telos, XDC, Fuse, Monad, opBNB, Lens, Boba, zkSync Era, Flow EVM, HyperEVM,
-Metis, Vana, Abstract, Immutable zkEVM, Etherlink and Avalanche. Destinations are
+Metis, Vana, Immutable zkEVM, Etherlink and Avalanche. Destinations are
 any EVM chain a bridge delivers native gas to (`GET /destinations?fromChainId=`), over 100 from Base.
 
 ## Fees

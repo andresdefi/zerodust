@@ -42,7 +42,7 @@ its Yul creation code. After a deploy, check the runtime code hash:
 ## ZeroDustPaymaster (ZK stack)
 
 Lives in `../contracts-zk` (Hardhat + zksolc): `0x986e4Bb55AEEE6a8c80c28Ca787b13E216fD25B8` on zkSync
-Era, Abstract and Lens. See its README.
+Era and Lens. See its README.
 
 ## Source verification
 
